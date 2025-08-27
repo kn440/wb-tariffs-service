@@ -60,6 +60,12 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       PORT: ${APP_PORT}
       NODE_ENV: production
+      WB_API_KEY: ${WB_API_KEY} 
+      GOOGLE_APPLICATION_CREDENTIALS: '${GOOGLE_APPLICATION_CREDENTIALS}'
+      GOOGLE_SHEETS: '${GOOGLE_SHEETS}'
+      
+    volumes:
+      - ./src/config/google:/app/config/google:ro
 
     ports:
       - ${APP_PORT}:${APP_PORT}
@@ -76,5 +82,5 @@ services:
         max-size: 10m
         max-file: 5
 
-    command: [ "npm", "run", "start" ]
+    command: [ "npm", "run", "start-cron" ]
     restart: unless-stopped

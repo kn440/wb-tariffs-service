@@ -1,4 +1,19 @@
-node_modules
-.local
+# зависимости
+node_modules/
+
+# сборка
+dist/
+
+# локальные окружения и ключи
 .env
-dist
+*.env.local
+*.env.development
+*.env.production
+
+# локальные конфиги
+.local
+src/config/google/
+
+# системные файлы
+.DS_Store
+Thumbs.db
